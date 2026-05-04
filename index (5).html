@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Frontend Mentor | Recipe page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Reset & base ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:      hsl(0, 0%, 100%);
+      --stone-100:  hsl(30, 54%, 90%);
+      --stone-150:  hsl(30, 18%, 87%);
+      --stone-600:  hsl(30, 10%, 34%);
+      --stone-900:  hsl(24, 5%, 18%);
+      --brown-800:  hsl(14, 45%, 36%);
+      --rose-800:   hsl(332, 51%, 32%);
+      --rose-50:    hsl(330, 100%, 98%);
+
+      --font-serif: 'Young Serif', Georgia, serif;
+      --font-sans:  'Outfit', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--stone-600);
+      background-color: var(--stone-100);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 7rem 1.5rem;
+    }
+
+    /* ── Card ─────────────────────────────────────────── */
+    .recipe-card {
+      background: var(--white);
+      border-radius: 1.5rem;
+      max-width: 46rem;
+      width: 100%;
+      overflow: hidden;
+      padding: 2.5rem;
+    }
+
+    /* ── Hero image ───────────────────────────────────── */
+    .recipe-hero {
+      width: 100%;
+      height: auto;
+      border-radius: 0.75rem;
+      display: block;
+      object-fit: cover;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── Main title ───────────────────────────────────── */
+    .recipe-title {
+      font-family: var(--font-serif);
+      font-size: 2.25rem;
+      font-weight: 400;
+      color: var(--stone-900);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Intro description ────────────────────────────── */
+    .recipe-description {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--stone-600);
+      margin-bottom: 2rem;
+    }
+
+    /* ── Prep time box ────────────────────────────────── */
+    .prep-box {
+      background: var(--rose-50);
+      border-radius: 0.75rem;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .prep-box h2 {
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--rose-800);
+      margin-bottom: 1rem;
+    }
+
+    .prep-box ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .prep-box ul li {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding-left: 0.25rem;
+    }
+
+    .prep-box ul li::before {
+      content: '';
+      width: 0.25rem;
+      height: 0.25rem;
+      border-radius: 50%;
+      background-color: var(--rose-800);
+      flex-shrink: 0;
+      margin-left: 0.5rem;
+    }
+
+    .prep-box ul li span.label {
+      font-weight: 700;
+      color: var(--stone-900);
+    }
+
+    /* ── Section headings ─────────────────────────────── */
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+      color: var(--brown-800);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Divider ──────────────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--stone-150);
+      margin: 2rem 0;
+    }
+
+    /* ── Ingredients ──────────────────────────────────── */
+    .ingredients-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .ingredients-list li {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding-left: 0.25rem;
+    }
+
+    .ingredients-list li::before {
+      content: '';
+      width: 0.25rem;
+      height: 0.25rem;
+      border-radius: 50%;
+      background-color: var(--brown-800);
+      flex-shrink: 0;
+      margin-left: 0.5rem;
+    }
+
+    /* ── Instructions ─────────────────────────────────── */
+    .instructions-list {
+      list-style: none;
+      padding: 0;
+      counter-reset: step-counter;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .instructions-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      counter-increment: step-counter;
+    }
+
+    .instructions-list li::before {
+      content: counter(step-counter) '.';
+      font-weight: 700;
+      color: var(--brown-800);
+      flex-shrink: 0;
+      min-width: 1.5rem;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .instructions-list li .step-text {
+      line-height: 1.6;
+    }
+
+    .instructions-list li .step-text strong {
+      color: var(--stone-900);
+      font-weight: 700;
+    }
+
+    /* ── Nutrition ────────────────────────────────────── */
+    .nutrition-note {
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .nutrition-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .nutrition-table tr {
+      border-bottom: 1px solid var(--stone-150);
+    }
+
+    .nutrition-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .nutrition-table td {
+      padding: 0.75rem 2rem;
+      vertical-align: middle;
+    }
+
+    .nutrition-table td:first-child {
+      color: var(--stone-600);
+    }
+
+    .nutrition-table td:last-child {
+      font-weight: 700;
+      color: var(--brown-800);
+    }
+
+    /* ── Attribution ──────────────────────────────────── */
+    .attribution {
+      font-size: 0.6875rem;
+      text-align: center;
+      margin-top: 2rem;
+      color: var(--stone-600);
+    }
+
+    .attribution a {
+      color: hsl(228, 45%, 44%);
+    }
+
+    /* ── Mobile ───────────────────────────────────────── */
+    @media (max-width: 640px) {
+      body {
+        padding: 0;
+        justify-content: flex-start;
+        background-color: var(--white);
+      }
+
+      .recipe-card {
+        border-radius: 0;
+        padding: 0 0 2rem;
+        max-width: 100%;
+        box-shadow: none;
+      }
+
+      .recipe-hero {
+        border-radius: 0;
+        margin-bottom: 2rem;
+      }
+
+      .recipe-title,
+      .recipe-description,
+      .prep-box,
+      .divider,
+      .section-heading,
+      .ingredients-list,
+      .instructions-list,
+      .nutrition-note,
+      .nutrition-table {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+
+      /* Override padding for elements that set their own */
+      .prep-box {
+        margin-left: 2rem;
+        margin-right: 2rem;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+
+      .divider {
+        margin-left: 2rem;
+        margin-right: 2rem;
+      }
+
+      .recipe-title { font-size: 2rem; padding: 0 2rem; }
+      .recipe-description { padding: 0 2rem; }
+      .section-heading { padding: 0 2rem; }
+      .ingredients-list { padding-left: 2rem; padding-right: 2rem; }
+      .instructions-list { padding-left: 2rem; padding-right: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <article class="recipe-card">
+
+    <img
+      class="recipe-hero"
+      src="https://tse1.mm.bing.net/th/id/OIP.gE7IlLB6xG5-aQm0F_GytgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3"
+      alt="A beautifully plated simple omelette with herbs and greens"
+      width="659"
+      height="480"
+    >
+
+    <h1 class="recipe-title">Simple Omelette Recipe</h1>
+
+    <p class="recipe-description">
+      An easy and quick dish, perfect for any meal. This classic omelette combines beaten eggs cooked
+      to perfection, optionally filled with your choice of cheese, vegetables, or meats.
+    </p>
+
+    <!-- Preparation time -->
+    <div class="prep-box">
+      <h2>Preparation time</h2>
+      <ul>
+        <li><span><span class="label">Total:</span> Approximately 10 minutes</span></li>
+        <li><span><span class="label">Preparation:</span> 5 minutes</span></li>
+        <li><span><span class="label">Cooking:</span> 5 minutes</span></li>
+      </ul>
+    </div>
+
+    <!-- Ingredients -->
+    <h2 class="section-heading">Ingredients</h2>
+    <ul class="ingredients-list">
+      <li>2-3 large eggs</li>
+      <li>Salt, to taste</li>
+      <li>Pepper, to taste</li>
+      <li>1 tablespoon of butter or oil</li>
+      <li>Optional fillings: cheese, diced vegetables, cooked meats, herbs</li>
+    </ul>
+
+    <hr class="divider">
+
+    <!-- Instructions -->
+    <h2 class="section-heading">Instructions</h2>
+    <ol class="instructions-list">
+      <li>
+        <span class="step-text">
+          <strong>Beat the eggs:</strong> In a bowl, beat the eggs with a pinch of salt and pepper until they are
+          well mixed. You can add a tablespoon of water or milk for a fluffier texture.
+        </span>
+      </li>
+      <li>
+        <span class="step-text">
+          <strong>Heat the pan:</strong> Place a non-stick frying pan over medium heat and add butter or oil.
+        </span>
+      </li>
+      <li>
+        <span class="step-text">
+          <strong>Cook the omelette:</strong> Once the butter is melted and bubbling, pour in the eggs. Tilt the
+          pan to ensure the eggs evenly coat the surface.
+        </span>
+      </li>
+      <li>
+        <span class="step-text">
+          <strong>Add fillings (optional):</strong> When the eggs begin to set at the edges but are still slightly
+          runny in the middle, sprinkle your chosen fillings over one half of the omelette.
+        </span>
+      </li>
+      <li>
+        <span class="step-text">
+          <strong>Fold and serve:</strong> As the omelette continues to cook, carefully lift one edge and fold it
+          over the fillings. Let it cook for another minute, then slide it onto a plate.
+        </span>
+      </li>
+      <li>
+        <span class="step-text">
+          <strong>Enjoy:</strong> Serve hot, with additional salt and pepper if needed.
+        </span>
+      </li>
+    </ol>
+
+    <hr class="divider">
+
+    <!-- Nutrition -->
+    <h2 class="section-heading">Nutrition</h2>
+    <p class="nutrition-note">
+      The table below shows nutritional values per serving without the additional fillings.
+    </p>
+    <table class="nutrition-table">
+      <tbody>
+        <tr>
+          <td>Calories</td>
+          <td>277kcal</td>
+        </tr>
+        <tr>
+          <td>Carbs</td>
+          <td>0g</td>
+        </tr>
+        <tr>
+          <td>Protein</td>
+          <td>20g</td>
+        </tr>
+        <tr>
+          <td>Fat</td>
+          <td>22g</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </article>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>.
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+
+</body>
+</html>
